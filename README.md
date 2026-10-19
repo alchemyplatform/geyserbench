@@ -126,3 +126,16 @@ endpoint 2:
   Min/Max delay: 12.45/89.32 ms
   Valid transactions: 97
 ```
+
+## Alchemy gRPC latency example
+
+`examples/latency.rs` opens a single Yellowstone gRPC stream and reports how many milliseconds above the fastest delivery your p50, p90 and p99 messages arrive. It is a steadiness measure, not total end-to-end latency.
+
+Prerequisites: Rust, plus `cmake`, a C++ compiler and OpenSSL headers (Linux: `apt install cmake g++ libssl-dev pkg-config`; Mac: `brew install cmake`). The first build compiles protobuf from source and takes a few minutes.
+
+```bash
+export ALCHEMY_API_KEY=your-alchemy-api-key
+cargo run --release --example latency
+```
+
+Optional settings: `ACCOUNT` (program or account to watch; default is the Pump.fun AMM program `pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA`), `N` (transactions to collect, default 20000), `URL` (default `https://solana-mainnet.g.alchemy.com`). Run it from a datacenter near where you serve users.
