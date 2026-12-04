@@ -37,40 +37,28 @@ account = "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
 commitment = "processed"
 
 [[endpoint]]
-name = "Yellowstone GRPC"
-url = "https://api.mainnet-beta.solana.com:10000"
+name = "Alchemy"
+url = "https://solana-mainnet.g.alchemy.com"
+x_token = "YOUR_ALCHEMY_API_KEY"
+kind = "yellowstone"
+
+[[endpoint]]
+name = "Triton"
+url = "https://YOUR_ENDPOINT.mainnet.rpcpool.com"
 x_token = "YOUR_TOKEN_HERE"
 kind = "yellowstone"
 
 [[endpoint]]
-name = "Corvus ARPC"
-url = "http://0.0.0.0:20202"
-x_token = ""
-kind = "arpc"
+name = "Helius"
+url = "https://laserstream-mainnet-ewr.helius-rpc.com"
+x_token = "YOUR_HELIUS_API_KEY"
+kind = "yellowstone"
 
 [[endpoint]]
-name = "Thor Streamer"
-url = "http://0.0.0.0:50051"
+name = "QuickNode"
+url = "https://YOUR_ENDPOINT.solana-mainnet.quiknode.pro:10000"
 x_token = "YOUR_TOKEN_HERE"
-kind = "thor"
-
-[[endpoint]]
-name = "Shreder.xyz"
-url = "http://0.0.0.0:10000"
-x_token = "YOUR_TOKEN_HERE"
-kind = "shreder"
-
-[[endpoint]]
-name = "jitoshredstream"
-url = "http://127.0.0.1:9999"
-x_token = "YOUR_TOKEN_HERE"
-kind = "jitostream"
-
-[[endpoint]]
-name = "Nextstream"
-url = "http://fra.stream.nextblock.io:22221"
-x_token = "YOUR_PRIVATE_KEY_b58"
-kind = "nextstream"
+kind = "yellowstone"
 ```
 
 ### Configuration Options
@@ -82,7 +70,7 @@ kind = "nextstream"
     - `name`: Name for the endpoint
     - `url`: gRPC endpoint URL
     - `x_token`: Authentication token (if required)
-    - `kind`: Geyser provider type (yellowstone, arpc, thor, shreder, etc.)
+    - `kind`: Geyser provider type (`yellowstone` for Yellowstone gRPC endpoints)
 
 ## Usage
 
