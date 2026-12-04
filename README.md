@@ -18,17 +18,21 @@ GeyserBench is a performance testing tool that connects to multiple Solana gRPC 
 
 ## Installation
 
-### Download Binary
+### Build from source
 
-Download the latest release from the [releases page](https://github.com/hmstudio-labs/geyserbench/releases).
-```
-wget https://github.com/hmstudio-labs/geyserbench/releases/download/v1.1.0/geyserbench
+Prerequisites: Rust, plus `cmake`, a C++ compiler and OpenSSL headers (Linux: `apt install cmake g++ libssl-dev pkg-config`; Mac: `brew install cmake`). Unless `PROTOC` points to an existing `protoc`, the first build compiles protobuf from source and takes a few minutes.
 
+```bash
+git clone https://github.com/alchemyplatform/geyserbench.git
+cd geyserbench
+cargo build --release
 ```
+
+The binary is written to `target/release/geyserbench`.
 
 ## Configuration
 
-When first run, GeyserBench will create a default `config.toml` file. Edit this file to customize your benchmark:
+GeyserBench reads `config.toml` from the directory it runs in and creates a default one if none exists. Edit this file to customize your benchmark:
 
 ```toml
 [config]
@@ -74,16 +78,11 @@ kind = "yellowstone"
 
 ## Usage
 
-1. Run GeyserBench to generate the default config:
-   ```bash
-   ./geyserbench
-   ```
+1. Edit `config.toml` in the repository root with your endpoint details
 
-2. Edit the generated `config.toml` file with your endpoint details
-
-3. Run the benchmark:
+2. Run the benchmark from the repository root:
    ```bash
-   ./geyserbench
+   ./target/release/geyserbench
    ```
 
 ## Output
@@ -119,7 +118,7 @@ endpoint 2:
 
 `examples/latency.rs` opens a single Yellowstone gRPC stream and reports how many milliseconds above the fastest delivery your p50, p90 and p99 messages arrive. It is a steadiness measure, not total end-to-end latency.
 
-Prerequisites: Rust, plus `cmake`, a C++ compiler and OpenSSL headers (Linux: `apt install cmake g++ libssl-dev pkg-config`; Mac: `brew install cmake`). The first build compiles protobuf from source and takes a few minutes.
+It has the same prerequisites as [Build from source](#build-from-source).
 
 ```bash
 export ALCHEMY_API_KEY=your-alchemy-api-key
